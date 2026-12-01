@@ -1,0 +1,15 @@
+{
+  "challenge_module": "TuringJumpSubmission.Challenge",
+  "solution_module": "TuringJumpSubmission.Solution",
+  "theorem_names": [
+    "TuringJump.ClassicalDegree.shore_slaman_jump_definable",
+    "TuringJump.SetReducible.jump"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

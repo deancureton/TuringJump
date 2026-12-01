@@ -1,0 +1,91 @@
+version: "v0.4"
+
+project:
+  name: "Definability of the Turing jump"
+  description: >-
+    A Lean 4 formalization of Shore and Slaman's theorem that the Turing jump
+    is definable without parameters in the partial order of classical set Turing
+    degrees. The development constructs a fixed binary first-order formula in
+    the language of order and proves that it defines the graph of the jump on
+    all classical set degrees, without additional forcing, model, representation,
+    or automorphism-invariance hypotheses. The proof combines an order
+    characterization of the jump with a first-order definition of the double
+    jump. The project was developed at the Caltech Mathathon.
+  authors: ["Dean Cureton", "Anish Lakkapragada", "Owen Parks", "Manasseh Ahmed"]
+  responsible_maintainers: ["Dean Cureton", "Anish Lakkapragada", "Owen Parks", "Manasseh Ahmed"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03D28", "03D55", "03C40"]
+
+sources:
+  - title: "Defining the Turing Jump"
+    authors: ["Richard A. Shore", "Theodore A. Slaman"]
+    id: "https://math.berkeley.edu/~slaman/papers/jump.pdf"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      The 1999 source of the main jump-definability result. The development's source
+      annotations identify the greatest-element characterization with Theorem 1.15
+      and the relativized double-jump forcing construction with the n = 2 case of
+      Theorem 2.1.
+  - title: "Definability in Degree Structures"
+    authors: ["Theodore A. Slaman", "W. Hugh Woodin"]
+    id: "https://math.berkeley.edu/~slaman/talks/sw.pdf"
+    type: "book"
+    relationship: "adapts"
+    note: >-
+      Draft dated 21 July 2005. The development draws on coding and representation
+      constructions, including the Cohen insertion construction annotated with
+      Definition 5.1.4 and Lemma 5.1.5.
+
+status:
+  scope: >-
+    Comparator checks TuringJump.ClassicalDegree.shore_slaman_jump_definable
+    and TuringJump.SetReducible.jump. The first theorem defines the jump in
+    the order of classical Turing degrees. The second shows that the jump
+    preserves Turing reducibility, so it descends to degrees.
+    The development passes full build, axiom audits, and local Comparator checks
+    on macOS with Lean 4.36.0, including statement comparison, con-ron, NanoDa,
+    and Lean kernel replay.
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  known_gaps: >-
+    A Lean equivalence between Mathlib's inductive oracle-recursion calculus and
+    a separate operational oracle-machine model would be a follow-up result.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6-astra", "gpt-6.1-sol"]
+      framework: "swarmalize"
+      tool_setup: >-
+        The project used swarmalize, a multi-agent framework developed by the
+        team, to coordinate up to 16 concurrent Codex agents during proof development.
+        Repository cleanup included build measurements, import and dependency
+        analysis, and proof maintenance.
+
+fidelity:
+  divergences: >-
+    The paper describes relative computation using oracle Turing machines.
+    The formalization presents it using Mathlib's inductive oracle-recursion
+    calculus with total characteristic oracles.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    We inspected the Lean source and checked whether declaration types changed
+    during the reorganization. The project team carried out this review and
+    compared selected results and constructions with the papers.
+
+alignment:
+  namespace: "TuringJump"
+  statements:
+    - source: "Shore–Slaman (1999): parameter-free definability of the Turing jump"
+      lean: "TuringJump.ClassicalDegree.shore_slaman_jump_definable"
+      module: "TuringJump.OrderLanguage.ShoreSlaman"
+      status: "proved"
+    - source: "Well-definedness of the relativized jump on set degrees"
+      lean: "TuringJump.SetReducible.jump"
+      module: "TuringJump.Computability.Jump"
+      status: "proved"
